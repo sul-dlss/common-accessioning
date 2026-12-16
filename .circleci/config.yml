@@ -1,6 +1,6 @@
 version: 2.1
 orbs:
-  ruby-rails: sul-dlss/ruby-rails@5.0.0
+  ruby-rails: sul-dlss/ruby-rails@5.2.0
 workflows:
   build:
     jobs:
@@ -10,13 +10,9 @@ workflows:
       - ruby-rails/test-gem:
           name: test
           context: dlss
+          install-exiftool: true
+          install-libvips: true
           before-test:
             - run:
                 name: install rsync
                 command: sudo apt update && sudo apt install -y rsync
-            - run:
-                name: Install libvips
-                command: sudo apt-get update && sudo apt-get install -y libvips
-            - run:
-                name: Install exiftool
-                command: curl -L http://cpanmin.us | perl - --sudo Image::ExifTool
