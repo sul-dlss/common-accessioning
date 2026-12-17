@@ -1,6 +1,3 @@
-workflow:
-  url: 'http://workflow.example.com/workflow'
-
 sdr:
   local_workspace_root: /dor/workspace
   abbyy:
